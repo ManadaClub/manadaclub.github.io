@@ -162,6 +162,11 @@ textarea.fld{min-height:180px;resize:vertical;line-height:1.55}
 #jn button+button{color:var(--link)}
 .catrow{display:flex;align-items:center;gap:12px}.catrow .no{flex:none;margin:0}
 select.fld{appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--mute) 50%),linear-gradient(135deg,var(--mute) 50%,transparent 50%);background-position:calc(100% - 22px) 50%,calc(100% - 16px) 50%;background-size:6px 6px;background-repeat:no-repeat;padding-right:40px}
+
+.media.webtoon{gap:0;margin:22px -20px}.media.webtoon .ph{aspect-ratio:auto;min-height:0;border-radius:0;background:none}.media.webtoon .ph.miss{min-height:140px;background:var(--fill)}
+@media(min-width:740px){.media.webtoon{margin:22px 0;border-radius:18px;overflow:hidden}}
+.ph .cnt{position:absolute;right:10px;bottom:10px;padding:3px 9px;border-radius:980px;background:rgb(0 0 0/.6);color:#fff;font-size:12px;font-weight:600;letter-spacing:0}
+.thn{position:absolute;left:4px;bottom:4px;min-width:20px;height:20px;padding:0 5px;border-radius:980px;background:rgb(0 0 0/.55);color:#fff;font-size:11px;font-style:normal;font-weight:600;display:grid;place-items:center}
 </style>
 </head>
 <body>
@@ -225,7 +230,7 @@ select.fld{appearance:none;-webkit-appearance:none;background-image:linear-gradi
     <div><span class="lab">게시판</span><div class="seg" id="fmB" role="radiogroup" aria-label="게시판"></div></div>
     <div id="fmSlotW"><label class="lab" for="fmSlot">카테고리 (내 번호)</label><select class="fld" id="fmSlot"></select></div>
     <div><label class="lab" for="fmTi">제목</label><input class="fld" id="fmTi" maxlength="80" autocomplete="off" enterkeyhint="next"></div>
-    <div id="fmImgW"><span class="lab">그림 <span id="fmImgN"></span></span><div class="thumbs" id="fmThumbs"></div><p class="meta" style="margin:8px 4px 0">사진첩에서 바로 고를 수 있어요. 한 글에 4장까지, 화면에 맞게 줄여서 올려요.</p></div>
+    <div id="fmImgW"><span class="lab">그림 <span id="fmImgN"></span></span><div class="thumbs" id="fmThumbs"></div><p class="meta" style="margin:8px 4px 0">사진첩에서 바로 고를 수 있어요. 한 글에 <span id="fmImgMax">4</span>장까지 담을 수 있고, 화면에 맞게 줄여서 올려요. 순서는 고른 순서대로예요.</p></div>
     <div><label class="lab" for="fmBo" id="fmBoL">내용</label><textarea class="fld" id="fmBo" maxlength="4000"></textarea></div>
     <label class="ckl" id="fmPinL"><input type="checkbox" id="fmPin">맨 위에 고정</label>
     <p class="err" id="fmErr" role="alert"></p>
@@ -286,7 +291,7 @@ async function load(){
       st.err='';
       st.profiles=new Map(pr.data.map(x=>[x.id,x]));
       st.cats=ct.data.map(x=>({slot:x.slot|0,name:String(x.name||'')}));
-      const rows=p.data.map(x=>({id:x.id,board:x.board,title:String(x.title||''),body:String(x.body||''),pinned:!!x.pinned,slot:x.slot|0,author:x.author,created:ms(x.created_at),edited:x.edited_at?ms(x.edited_at):0,imgs:(Array.isArray(x.images)?x.images:[]).filter(okRef).slice(0,4),ncom:(Array.isArray(x.comments)&&x.comments[0]&&x.comments[0].count)|0}));
+      const rows=p.data.map(x=>({id:x.id,board:x.board,title:String(x.title||''),body:String(x.body||''),pinned:!!x.pinned,slot:x.slot|0,author:x.author,created:ms(x.created_at),edited:x.edited_at?ms(x.edited_at):0,imgs:(Array.isArray(x.images)?x.images:[]).filter(okRef).slice(0,30),ncom:(Array.isArray(x.comments)&&x.comments[0]&&x.comments[0].count)|0}));
       st.notices=rows.filter(x=>x.board==='notice');st.posts=rows.filter(x=>x.board==='act'||x.board==='free');
     }
     st.apps=[];st.myApp=null;st.code='';
@@ -301,7 +306,8 @@ async function load(){
 }
 
 const A=window.MANADA={
-  imgOpts:{max:2000,bytes:1500000},
+  maxImgs:30,
+  imgOpts:{maxW:1280,maxPx:16e6,bpp:.3,minBytes:400000,maxBytes:3000000},
   adminHelp:'운영자를 늘리려면 Supabase 대시보드의 SQL Editor에서 안내서의 ‘운영자 지정’ 명령을 실행하세요.',
   readonlyHelp:'',
   me(){const r=role(),p=prof(),u=st.session&&st.session.user,an=isAnon();return{id:uid(),name:an?'':(p&&p.nick)||(u&&u.email?u.email.split('@')[0]:''),admin:r==='admin',member:r==='admin'||r==='member',club:r==='club',anon:an,write:!!uid(),signedIn:!!uid()&&!an}},
@@ -418,6 +424,7 @@ const VIEWS=['home','notice','act','free','me'];
 const ROLES=[['운영자','공지 쓰기 · 동아리활동 글·그림 · 익명 댓글 · 자유게시판 · 회원 승인 · 동아리 암호 관리'],['회원','동아리활동 글·그림 · 익명 댓글 · 자유게시판 · 공지 댓글'],['암호 입장','가입 없이 동아리 암호로 들어온 기기 · 동아리활동 글·그림 · 익명 댓글'],['손님','모든 글 읽기 · 자유게시판 글·댓글 · 공지 댓글 · 회원 신청']];
 const S={view:'home',open:null,q:'',tab:'in',cat:0};
 const SLOTS=7;
+const MAXP=A.maxImgs||4;
 let CATS=[];
 const catName=n=>{const c=CATS.find(x=>x.slot===n);return c&&c.name||''};
 const catLabel=n=>`${n}${catName(n)?' '+catName(n):''}`;
@@ -458,7 +465,7 @@ function ask(title,msg,yes){
 }
 
 const row=(p,go)=>`<button type="button" class="r" data-go="${go}" data-open="${esc(p.id)}"><span class="rt"><span class="rtt">${p.pinned?'<i class="pin">고정</i>':''}${esc(p.title)}</span><span class="meta">${esc(who(p))} · ${when(p.created)} · 댓글 ${p.ncom|0}</span></span><span class="chev" aria-hidden="true">›</span></button>`;
-const tile=(p,go)=>{const i=p.imgs[0];return`<button type="button" class="tile" data-go="${go}" data-open="${esc(p.id)}">${i?`<span class="ph"><img data-ref="${esc(i)}" alt=""></span>`:`<span class="ph tx"><span>${esc(p.body)}</span></span>`}<span class="tcap"><span class="tt">${p.board==='act'?badge(p.slot):''}${esc(p.title)}</span><span class="meta">${esc(who(p))} · ${when(p.created)} · 익명 댓글 ${p.ncom|0}${p.hidden?' · 숨김':''}</span></span></button>`};
+const tile=(p,go)=>{const i=p.imgs[0];return`<button type="button" class="tile" data-go="${go}" data-open="${esc(p.id)}">${i?`<span class="ph"><img data-ref="${esc(i)}" alt="" loading="lazy">${p.imgs.length>1?`<span class="cnt">${p.imgs.length}장</span>`:''}</span>`:`<span class="ph tx"><span>${esc(p.body)}</span></span>`}<span class="tcap"><span class="tt">${p.board==='act'?badge(p.slot):''}${esc(p.title)}</span><span class="meta">${esc(who(p))} · ${when(p.created)} · 익명 댓글 ${p.ncom|0}${p.hidden?' · 숨김':''}</span></span></button>`};
 
 function render(){
   const m=A.me(),d=A.snap(),v=S.view,sx=A.sandbox;
@@ -527,7 +534,7 @@ function detail(p,m){
     :`<p class="note" style="margin-top:12px">${act?(m.signedIn?(m.write?'동아리활동 댓글은 회원만 달 수 있어요. 운영자가 승인하면 달 수 있어요.':'지금 계정은 읽기만 할 수 있어요.'):A.joinClub?`동아리 암호를 넣으면 익명 댓글을 달 수 있어요. ${joinLink}`:'동아리활동 댓글은 회원만 달 수 있어요. <a href="#me">회원가입 ›</a>'):!m.signedIn?'이 댓글은 가입한 사람만 달 수 있어요. <a href="#me">로그인 ›</a>':'지금 계정은 읽기만 할 수 있어요.'}</p>`;
   const lst=cs===null?'<div class="empty">댓글을 불러오는 중…</div>':cs.length?`<div class="gl">${cs.map(c=>`<div class="ri"><div class="tx" style="font-size:16px;line-height:1.6">${esc(c.body)}</div><div style="display:flex;align-items:center;gap:8px;margin-top:2px"><span class="meta">${act?'익명':esc(A.name(c))}${c.sample?' (예시)':''} · ${when(c.created)}</span>${cdel(c)}</div></div>`).join('')}</div>`:'<p class="meta" style="padding:0 18px;margin:0">아직 댓글이 없어요.</p>';
   return`<div class="vw"><button type="button" class="tbtn back" data-act="back">‹ ${B[p.board].t}</button></div>
-<article class="dt">${p.hidden?'<p class="note">회원이 아닌 사람이 쓴 글이라 운영자에게만 보여요.</p>':''}<span class="kind${p.board==='notice'?' n':''}">${p.pinned?'고정 공지':B[p.board].t}${act&&p.slot?' · '+p.slot+'번':''}</span><h1>${esc(p.title)}</h1><p class="meta" style="margin:0">${esc(who(p))} · ${when(p.created)}${p.edited?' · 수정됨':''}</p>${p.imgs.length?`<div class="media">${p.imgs.map((r,i)=>`<span class="ph"><img data-ref="${esc(r)}" alt="${esc(p.title)} 그림 ${i+1}"></span>`).join('')}</div>`:''}${p.body?`<div class="tx">${esc(p.body)}</div>`:''}${can.mod(p,m)?'<div class="acts"><button type="button" class="tbtn" data-act="edit">수정</button><button type="button" class="tbtn red" data-act="dp">삭제</button></div>':''}</article>
+<article class="dt">${p.hidden?'<p class="note">회원이 아닌 사람이 쓴 글이라 운영자에게만 보여요.</p>':''}<span class="kind${p.board==='notice'?' n':''}">${p.pinned?'고정 공지':B[p.board].t}${act&&p.slot?' · '+p.slot+'번':''}</span><h1>${esc(p.title)}</h1><p class="meta" style="margin:0">${esc(who(p))} · ${when(p.created)}${p.edited?' · 수정됨':''}</p>${p.imgs.length?`<div class="media${act?' webtoon':''}">${p.imgs.map((r,i)=>`<span class="ph"><img data-ref="${esc(r)}" alt="${esc(p.title)} 그림 ${i+1}"${i>1?' loading="lazy"':''} decoding="async"></span>`).join('')}</div>`:''}${p.body?`<div class="tx">${esc(p.body)}</div>`:''}${can.mod(p,m)?'<div class="acts"><button type="button" class="tbtn" data-act="edit">수정</button><button type="button" class="tbtn red" data-act="dp">삭제</button></div>':''}</article>
 <h3 class="ch">${act?'익명 댓글':'댓글'} ${cs?cs.length:(p.ncom|0)}</h3>${act?'<p class="meta">동아리활동 댓글은 모두 ‘익명’으로 보이고, 누가 썼는지 저장하지 않아요.</p>':''}${lst}${form}`;
 }
 function me(m,d){
@@ -675,9 +682,9 @@ function compose(b,p){
   if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','');
 }
 function thumbs(){
-  $('#fmImgN').textContent=`${pics.length}/4`;
+  $('#fmImgN').textContent=`${pics.length}/${MAXP}`;
   const w=$('#fmThumbs');
-  w.innerHTML=pics.map((x,i)=>`<span class="th"><img${x.ref?` data-ref="${esc(x.ref)}"`:''} alt="첨부 그림 ${i+1}"><button type="button" data-rmpic="${i}" aria-label="그림 ${i+1} 빼기">×</button></span>`).join('')+(pics.length<4?'<label class="addp" aria-label="그림 추가">+<input type="file" id="fmFile" accept="image/*" multiple></label>':'');
+  w.innerHTML=pics.map((x,i)=>`<span class="th"><img${x.ref?` data-ref="${esc(x.ref)}"`:''} alt="첨부 그림 ${i+1}"><i class="thn">${i+1}</i><button type="button" data-rmpic="${i}" aria-label="그림 ${i+1} 빼기">×</button></span>`).join('')+(pics.length<MAXP?'<label class="addp" aria-label="그림 추가">+<input type="file" id="fmFile" accept="image/*" multiple></label>':'');
   pics.forEach((x,i)=>{if(x.url)w.children[i].querySelector('img').src=x.url});
   fillImgs(w);
 }
@@ -685,23 +692,28 @@ async function shrink(file,o){
   let src;
   try{src=await createImageBitmap(file)}catch(e){src=await new Promise((ok,no)=>{const im=new Image();im.onload=()=>ok(im);im.onerror=no;im.src=URL.createObjectURL(file)})}
   const W=src.width,H=src.height;if(!W||!H)throw new Error('size');
-  let mx=o.max;
+  // 가로 폭 기준으로 줄여요(세로로 긴 웹툰 원고도 읽히게). 너무 큰 그림은 화소 수로 한 번 더 제한
+  let k=o.maxW?Math.min(1,o.maxW/W,Math.sqrt((o.maxPx||16e6)/(W*H))):Math.min(1,o.max/Math.max(W,H));
   for(let n=0;n<6;n++){
-    const k=Math.min(1,mx/Math.max(W,H)),w=Math.round(W*k),h=Math.round(H*k),c=document.createElement('canvas');c.width=w;c.height=h;
+    const w=Math.max(1,Math.round(W*k)),h=Math.max(1,Math.round(H*k)),c=document.createElement('canvas');c.width=w;c.height=h;
     const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,w,h);g.drawImage(src,0,0,w,h);
-    for(const q of[.88,.78,.66]){const bl=await new Promise(r=>c.toBlob(r,'image/jpeg',q));if(bl&&bl.size<=o.bytes)return{blob:bl,url:URL.createObjectURL(bl),w,h}}
-    mx=Math.round(mx*.8);
+    const cap=o.maxW?Math.min(o.maxBytes,Math.max(o.minBytes,w*h*o.bpp)):o.bytes;
+    for(const q of[.86,.76,.66]){const bl=await new Promise(r=>c.toBlob(r,'image/jpeg',q));if(bl&&bl.size<=cap)return{blob:bl,url:URL.createObjectURL(bl),w,h}}
+    k*=.8;
   }
   throw new Error('big');
 }
 $('#fmB').addEventListener('change',sync);
+{const mx=$('#fmImgMax');if(mx)mx.textContent=MAXP}
 $('#fmX').addEventListener('click',()=>dlg.close());
 $('#fmThumbs').addEventListener('click',e=>{const b=e.target.closest('[data-rmpic]');if(b){const x=pics.splice(+b.dataset.rmpic,1)[0];if(x&&x.url)URL.revokeObjectURL(x.url);thumbs()}});
 $('#fmThumbs').addEventListener('change',async e=>{
   if(e.target.id!=='fmFile')return;
-  const fs=[...e.target.files].slice(0,4-pics.length);let bad=0;
-  for(const f of fs){ferr(`그림 준비 중… ${pics.length+1}/${Math.min(4,pics.length+fs.length)}`);try{pics.push(await shrink(f,A.imgOpts));thumbs()}catch(er){bad++}}
-  ferr(bad?`그림 ${bad}장은 열 수 없었어요. JPG나 PNG로 다시 골라 주세요.`:'');thumbs();
+  const all=[...e.target.files],fs=all.slice(0,MAXP-pics.length),over=all.length-fs.length;let bad=0;
+  const sb=$('#fmS');sb.disabled=true;
+  for(let j=0;j<fs.length;j++){ferr(`그림 준비 중… ${j+1}/${fs.length}`);try{pics.push(await shrink(fs[j],A.imgOpts));thumbs()}catch(er){bad++}}
+  sb.disabled=false;
+  ferr([bad?`그림 ${bad}장은 열 수 없었어요. JPG나 PNG로 다시 골라 주세요.`:'',over>0?`한 글에 ${MAXP}장까지라 ${over}장은 빼고 담았어요.`:''].filter(Boolean).join(' '));thumbs();
 });
 $('#fm').addEventListener('submit',async e=>{
   e.preventDefault();
