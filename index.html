@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MANADA 만화동아리</title>
-<meta name="description" content="그리고, 읽고, 함께 이야기하는 만화동아리 MANADA">
+<meta name="description" content="MANADA 만화동아리 홈페이지">
 <meta name="theme-color" content="#ffffff">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -72,13 +72,16 @@ a{color:var(--link);text-decoration:none}
 .tcap{display:grid;gap:4px;padding:14px 18px 18px}.tt{font-size:19px;font-weight:700;letter-spacing:-.02em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 
 /* 홈 */
-.hero{text-align:center;padding:52px 0 28px}
+.hero{text-align:center;padding:56px 0 40px}
 .hero h1{font-size:clamp(52px,14vw,88px);letter-spacing:-.04em;line-height:1}
-.hero p{margin:14px auto 0;max-width:15em;font-size:clamp(22px,5.4vw,30px);font-weight:600;line-height:1.2;letter-spacing:-.025em}
-.cta{display:flex;justify-content:center;align-items:center;gap:8px 24px;flex-wrap:wrap;margin-top:24px}
-.shot{border-radius:28px;overflow:hidden;background:radial-gradient(120% 90% at 50% 40%,var(--s1),var(--s2));aspect-ratio:16/11}
-@media(min-width:900px){.shot{aspect-ratio:2/1}}
-.shot svg{display:block;width:100%;height:100%}
+.cta{display:flex;flex-direction:column;align-items:center;gap:14px;margin-top:28px}
+.pbtn.big{min-height:56px;padding:0 34px;font-size:19px;font-weight:600;box-shadow:0 8px 24px rgb(0 113 227/.28)}
+.cats{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -20px 18px;padding:2px 20px 4px;scroll-snap-type:x proximity;scroll-padding-inline:20px}.cats::-webkit-scrollbar{display:none}
+.cats button{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 16px;border:0;border-radius:980px;background:var(--fill);color:var(--ink);font-size:15px;font-weight:500;white-space:nowrap;scroll-snap-align:start}
+.cats button b{font-weight:700}.cats button.empty-slot{color:var(--mute)}
+.cats button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.no{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 6px;margin-right:6px;border-radius:980px;background:var(--ink);color:var(--bg);font-size:12px;font-weight:700;font-style:normal;letter-spacing:0;vertical-align:3px}
+.slotsel{min-width:104px;min-height:36px;padding:0 10px;border:0;border-radius:10px;background:var(--fill);color:var(--ink);font:inherit;font-size:15px}
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:36px 0 0;text-align:center}
 .stats a{display:grid;gap:2px;padding:6px 4px;color:var(--ink)}.stats a+a{border-left:.5px solid var(--line)}
 .stats b{font-size:clamp(34px,9vw,48px);font-weight:700;letter-spacing:-.03em;line-height:1.1}.stats span{font-size:13px;color:var(--mute)}
@@ -169,32 +172,7 @@ textarea.fld{min-height:180px;resize:vertical;line-height:1.55}
   <div class="wrap">
     <div class="hero">
       <h1>MANADA</h1>
-      <p>그리고, 읽고, 함께 이야기하는 만화동아리.</p>
-      <div class="cta"><a class="pbtn" href="#act">동아리활동 보기</a><a id="cta2" href="#me">회원가입 ›</a></div>
-    </div>
-    <div class="shot" aria-hidden="true">
-      <svg viewBox="80 20 640 460" preserveAspectRatio="xMidYMid meet">
-        <defs>
-          <linearGradient id="glass" x1="0" x2="1"><stop offset="0" stop-color="#3a3a3e"/><stop offset=".35" stop-color="#151517"/><stop offset="1" stop-color="#050506"/></linearGradient>
-          <linearGradient id="metal" x1="0" x2="1"><stop offset="0" stop-color="#8e9399"/><stop offset=".45" stop-color="#f4f5f7"/><stop offset="1" stop-color="#9ea3aa"/></linearGradient>
-          <linearGradient id="hold" x1="0" x2="1"><stop offset="0" stop-color="#c9c9ce"/><stop offset=".4" stop-color="#ffffff"/><stop offset="1" stop-color="#d4d4d9"/></linearGradient>
-          <filter id="blur" x="-30%" y="-200%" width="160%" height="500%"><feGaussianBlur stdDeviation="9"/></filter>
-        </defs>
-                <ellipse cx="400" cy="447" rx="168" ry="13" fill="#000" opacity=".22" filter="url(#blur)"/>
-        <rect x="310" y="250" width="180" height="192" rx="28" fill="url(#glass)" style="stroke:var(--edge)" stroke-width="1.5"/>
-        <rect x="365" y="212" width="70" height="44" fill="#0e0e10" style="stroke:var(--edge)" stroke-width="1.5"/>
-        <rect x="326" y="268" width="11" height="150" rx="5.5" fill="#fff" opacity=".16"/>
-        <rect x="340" y="312" width="120" height="62" rx="10" fill="#fbfbfd"/>
-        <text x="400" y="342" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,system-ui,sans-serif" font-size="15" font-weight="700" letter-spacing="2.4" fill="#1d1d1f">MANADA</text>
-        <text x="400" y="362" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,system-ui,sans-serif" font-size="11" letter-spacing="3" fill="#86868b">INK</text>
-        <g transform="translate(402 214) rotate(-28)">
-          <rect x="-12" y="-236" width="24" height="158" rx="12" fill="url(#hold)" stroke="#000" stroke-opacity=".08"/>
-          <rect x="-15" y="-80" width="30" height="28" rx="5" fill="url(#metal)"/>
-          <path d="M0 0L-10-34Q-14-48-14-52H14Q14-48 10-34Z" fill="url(#metal)"/>
-          <path d="M0-6V-30" stroke="#5b6066" stroke-width="1.4"/><circle cx="0" cy="-33" r="2.6" fill="#5b6066"/>
-        </g>
-        <rect x="354" y="201" width="92" height="20" rx="8" fill="#1c1c1e" style="stroke:var(--edge)" stroke-width="1.5"/>
-      </svg>
+      <div class="cta"><a class="pbtn big" id="cta1" href="#act" data-act="upload">작업 올리러 가기</a><a href="#act">동아리활동 보기 ›</a></div>
     </div>
     <div class="stats" id="h-stats"></div>
     <div class="sh"><h2>공지</h2><a href="#notice">모두 보기 ›</a></div>
@@ -239,7 +217,7 @@ textarea.fld{min-height:180px;resize:vertical;line-height:1.55}
 <dialog class="sheet" id="dlg" aria-labelledby="fmH"><form id="fm" novalidate>
   <div class="shh"><button type="button" class="tbtn" id="fmX">취소</button><h2 id="fmH">새 글</h2><button class="tbtn" id="fmS">올리기</button></div>
   <div class="shb">
-    <div><span class="lab">게시판</span><div class="seg" id="fmB" role="radiogroup" aria-label="게시판"></div></div>
+    <div><span class="lab">게시판</span><div class="seg" id="fmB" role="radiogroup" aria-label="게시판"></div><p class="meta" id="fmCat" style="margin:8px 4px 0" hidden></p></div>
     <div><label class="lab" for="fmTi">제목</label><input class="fld" id="fmTi" maxlength="80" autocomplete="off" enterkeyhint="next"></div>
     <div id="fmImgW"><span class="lab">그림 <span id="fmImgN"></span></span><div class="thumbs" id="fmThumbs"></div><p class="meta" style="margin:8px 4px 0">사진첩에서 바로 고를 수 있어요. 한 글에 4장까지, 화면에 맞게 줄여서 올려요.</p></div>
     <div><label class="lab" for="fmBo" id="fmBoL">내용</label><textarea class="fld" id="fmBo" maxlength="4000"></textarea></div>
@@ -291,7 +269,7 @@ async function load(){
   loading=(async()=>{
     const[p,pr]=await Promise.all([
       sb.from('posts').select('id,board,title,body,images,pinned,author,created_at,edited_at,comments(count)').order('created_at',{ascending:false}).limit(500),
-      sb.from('profiles').select('id,nick,role,joined_at')
+      sb.from('profiles').select('id,nick,role,joined_at,slot')
     ]);
     if(p.error||pr.error){st.err='게시판을 불러오지 못했어요. config.js의 주소·키와 schema.sql 실행 여부를 확인해 주세요.';console.warn(p.error||pr.error)}
     else{
@@ -313,7 +291,7 @@ const A=window.MANADA={
   adminHelp:'운영자를 늘리려면 Supabase 대시보드의 SQL Editor에서 안내서의 ‘운영자 지정’ 명령을 실행하세요.',
   readonlyHelp:'',
   me(){const r=role(),p=prof(),u=st.session&&st.session.user;return{id:uid(),name:(p&&p.nick)||(u&&u.email?u.email.split('@')[0]:''),admin:r==='admin',member:r==='admin'||r==='member',write:!!uid(),signedIn:!!uid()}},
-  snap(){return{ready:st.ready,err:st.err,notices:st.notices,posts:st.posts,members:[...st.profiles.values()].filter(x=>x.role==='admin'||x.role==='member').map(x=>({id:x.id,nick:x.nick,role:x.role==='admin'?'운영자':'회원',joined:x.joined_at?ms(x.joined_at):0})),applications:st.apps,myApp:st.myApp,hiddenCount:0}},
+  snap(){return{ready:st.ready,err:st.err,notices:st.notices,posts:st.posts,members:[...st.profiles.values()].filter(x=>x.role==='admin'||x.role==='member').map(x=>({id:x.id,nick:x.nick,role:x.role==='admin'?'운영자':'회원',joined:x.joined_at?ms(x.joined_at):0,slot:x.slot|0})),applications:st.apps,myApp:st.myApp,hiddenCount:0}},
   comments(id){
     if(st.cm.has(id)){const v=st.cm.get(id);return v==='loading'?null:v}
     st.cm.set(id,'loading');
@@ -372,6 +350,7 @@ const A=window.MANADA={
   async cancelApply(){const{error}=await sb.from('applications').delete().eq('user_id',uid());if(error)return fail(error);await load();return true},
   async approve(id){const{error}=await sb.rpc('approve_member',{p_user:id});if(error)return fail(error);await load();return true},
   async reject(id){const{data,error}=await sb.from('applications').update({status:'rejected'}).eq('user_id',id).select('user_id');if(error)return fail(error);if(!data||!data.length)return fail(null,'권한이 없어요.');await load();return true},
+  async setSlot(id,n){const{error}=await sb.rpc('set_slot',{p_user:id,p_slot:n||null});if(error)return fail(error);await load();return true},
   async removeMember(id){const{error}=await sb.rpc('remove_member',{p_user:id});if(error)return fail(error);await load();return true},
   auth:{
     get recovering(){return st.recovering},
@@ -408,7 +387,12 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const B={notice:{t:'공지',w:'공지 쓰기',lead:'모임과 행사 소식이에요. 궁금한 점은 댓글로 물어보세요.'},act:{t:'동아리활동',w:'활동 올리기',lead:'회원이 올린 작업과 활동 기록이에요. 댓글은 모두 익명으로 달려요.'},free:{t:'자유게시판',w:'글쓰기',lead:'손님도 글과 댓글을 쓸 수 있는 열린 게시판이에요.'}};
 const VIEWS=['home','notice','act','free','me'];
 const ROLES=[['운영자','공지 쓰기 · 동아리활동 글·그림 · 익명 댓글 · 자유게시판 · 회원 승인'],['회원','동아리활동 글·그림 · 익명 댓글 · 자유게시판 · 공지 댓글'],['손님','모든 글 읽기 · 자유게시판 글·댓글 · 공지 댓글 · 회원 신청']];
-const S={view:'home',open:null,q:'',tab:'in'};
+const S={view:'home',open:null,q:'',tab:'in',cat:0};
+const SLOTS=7;
+let MB=[],SM=new Map();
+const holder=n=>MB.find(x=>x.slot===n);
+const slotOf=id=>SM.get(id)||0;
+const badge=id=>{const n=slotOf(id);return n?`<i class="no" aria-label="카테고리 ${n}">${n}</i>`:''};
 const num=t=>+t||0;
 const when=t=>{if(!num(t))return'';const d=new Date(num(t)),n=new Date(),z=x=>String(x).padStart(2,'0'),hm=`${z(d.getHours())}:${z(d.getMinutes())}`;if(d.toDateString()===n.toDateString())return'오늘 '+hm;return(d.getFullYear()!==n.getFullYear()?d.getFullYear()+'년 ':'')+`${d.getMonth()+1}월 ${d.getDate()}일`};
 const byNew=(a,b)=>num(b.created)-num(a.created);
@@ -442,10 +426,11 @@ function ask(title,msg,yes){
 }
 
 const row=(p,go)=>`<button type="button" class="r" data-go="${go}" data-open="${esc(p.id)}"><span class="rt"><span class="rtt">${p.pinned?'<i class="pin">고정</i>':''}${esc(p.title)}</span><span class="meta">${esc(A.name(p))} · ${when(p.created)} · 댓글 ${p.ncom|0}</span></span><span class="chev" aria-hidden="true">›</span></button>`;
-const tile=(p,go)=>{const i=p.imgs[0];return`<button type="button" class="tile" data-go="${go}" data-open="${esc(p.id)}">${i?`<span class="ph"><img data-ref="${esc(i)}" alt=""></span>`:`<span class="ph tx"><span>${esc(p.body)}</span></span>`}<span class="tcap"><span class="tt">${esc(p.title)}</span><span class="meta">${esc(A.name(p))} · ${when(p.created)} · 익명 댓글 ${p.ncom|0}${p.hidden?' · 숨김':''}</span></span></button>`};
+const tile=(p,go)=>{const i=p.imgs[0];return`<button type="button" class="tile" data-go="${go}" data-open="${esc(p.id)}">${i?`<span class="ph"><img data-ref="${esc(i)}" alt=""></span>`:`<span class="ph tx"><span>${esc(p.body)}</span></span>`}<span class="tcap"><span class="tt">${p.board==='act'?badge(p.author):''}${esc(p.title)}</span><span class="meta">${esc(A.name(p))} · ${when(p.created)} · 익명 댓글 ${p.ncom|0}${p.hidden?' · 숨김':''}</span></span></button>`};
 
 function render(){
   const m=A.me(),d=A.snap(),v=S.view,sx=A.sandbox;
+  MB=d.members||[];SM=new Map(MB.filter(x=>x.slot).map(x=>[x.id,x.slot]));
   $('#v-home').hidden=v!=='home';$('#v-board').hidden=!B[v];$('#v-me').hidden=v!=='me';
   document.querySelectorAll('a[data-v]').forEach(a=>a.dataset.v===v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
   $('#who').textContent=d.ready?(m.signedIn?rn(m):'로그인')+(sx&&sx.on?' · 체험':''):'불러오는 중';
@@ -454,7 +439,6 @@ function render(){
   const bar=$('#sbx');bar.hidden=!(sx&&sx.on);
   if(!bar.hidden)bar.innerHTML=`<div class="wrap"><p><b>체험 모드</b> · 이 기기에서만 보이고 저장되지 않아요. ${esc(sx.note)}</p><div class="seg" role="group" aria-label="체험할 등급" style="flex:0 1 320px">${[['admin','운영자'],['member','회원'],['guest','손님']].map(([k,t])=>`<button type="button" data-sim="${k}" aria-pressed="${sx.sim===k}">${t}</button>`).join('')}</div>${sx.canStop?'<button type="button" class="tbtn" data-sim="off">끝내기</button>':''}</div>`;
   const fab=$('#fab');fab.hidden=!(B[v]&&!S.open&&can.post(v,m));fab.textContent=B[v]?B[v].w:'';
-  const c2=$('#cta2');c2.textContent=m.member?'작업 올리러 가기 ›':m.signedIn?'회원 신청 ›':'회원가입 ›';c2.setAttribute('href',m.member?'#act':'#me');
   if(v==='home')home(m,d);else if(B[v])board(m,v,d);else me(m,d);
 }
 function home(m,d){
@@ -483,10 +467,21 @@ function list(v,m,d){
   if(d.err)return`<div class="empty">${esc(d.err)}</div>`;
   if(!d.ready)return'<div class="empty">불러오는 중…</div>';
   const q=S.q.trim().toLowerCase();
-  const it=all().filter(p=>p.board===v&&(!q||(p.title+' '+p.body).toLowerCase().includes(q))).sort(pinFirst);
-  const g=gate(v,m);
-  if(!it.length)return g+`<div class="empty">${q?'검색 결과가 없어요.':can.post(v,m)?'아직 글이 없어요. 첫 글을 올려 보세요.':'아직 글이 없어요.'}</div>`;
+  const c=v==='act'?S.cat:0;
+  const it=all().filter(p=>p.board===v&&(!c||slotOf(p.author)===c)&&(!q||(p.title+' '+p.body).toLowerCase().includes(q))).sort(pinFirst);
+  const g=gate(v,m)+(v==='act'?cats():'');
+  if(!it.length){
+    let e=q?'검색 결과가 없어요.':can.post(v,m)?'아직 글이 없어요. 첫 글을 올려 보세요.':'아직 글이 없어요.';
+    if(c&&!q){const h=holder(c);e=!h?`아직 ${c}번을 받은 회원이 없어요.${m.admin?' 내 정보 › 회원 명단에서 번호를 정해 주세요.':''}`:h.id===m.id?`아직 올린 작업이 없어요. 첫 작업을 올려 보세요.`:`${esc(h.nick)} 님이 아직 올린 작업이 없어요.`}
+    return g+`<div class="empty">${e}</div>`;
+  }
   return g+(v==='act'?`<div class="grid">${it.map(p=>tile(p,'act')).join('')}</div>`:`<div class="gl">${it.map(p=>row(p,v)).join('')}</div>`)+(it.some(p=>p.sample)?'<p class="meta" style="margin:14px 4px 0">‘예시’로 표시된 글은 샘플이에요. 운영자가 지울 수 있어요.</p>':'');
+}
+function cats(){
+  const b=(n,inner,cls)=>`<button type="button" data-cat="${n}" aria-pressed="${S.cat===n}"${cls?` class="${cls}"`:''}>${inner}</button>`;
+  let h=b(0,'전체');
+  for(let n=1;n<=SLOTS;n++){const x=holder(n);h+=b(n,`<b>${n}</b>${x?' '+esc(x.nick):''}`,x?'':'empty-slot')}
+  return`<div class="cats" role="group" aria-label="회원별 카테고리">${h}</div>`;
 }
 function detail(p,m){
   const act=p.board==='act',cs=A.comments(p.id);
@@ -495,7 +490,7 @@ function detail(p,m){
     :`<p class="note" style="margin-top:12px">${!m.signedIn?'댓글을 달려면 로그인해 주세요. <a href="#me">로그인 ›</a>':!m.write?'지금 계정은 읽기만 할 수 있어요.':'동아리활동 댓글은 회원만 달 수 있어요. <a href="#me">회원 신청 ›</a>'}</p>`;
   const lst=cs===null?'<div class="empty">댓글을 불러오는 중…</div>':cs.length?`<div class="gl">${cs.map(c=>`<div class="ri"><div class="tx" style="font-size:16px;line-height:1.6">${esc(c.body)}</div><div style="display:flex;align-items:center;gap:8px;margin-top:2px"><span class="meta">${act?'익명':esc(A.name(c))}${c.sample?' (예시)':''} · ${when(c.created)}</span>${cdel(c)}</div></div>`).join('')}</div>`:'<p class="meta" style="padding:0 18px;margin:0">아직 댓글이 없어요.</p>';
   return`<div class="vw"><button type="button" class="tbtn back" data-act="back">‹ ${B[p.board].t}</button></div>
-<article class="dt">${p.hidden?'<p class="note">회원이 아닌 사람이 쓴 글이라 운영자에게만 보여요.</p>':''}<span class="kind${p.board==='notice'?' n':''}">${p.pinned?'고정 공지':B[p.board].t}</span><h1>${esc(p.title)}</h1><p class="meta" style="margin:0">${esc(A.name(p))} · ${when(p.created)}${p.edited?' · 수정됨':''}</p>${p.imgs.length?`<div class="media">${p.imgs.map((r,i)=>`<span class="ph"><img data-ref="${esc(r)}" alt="${esc(p.title)} 그림 ${i+1}"></span>`).join('')}</div>`:''}${p.body?`<div class="tx">${esc(p.body)}</div>`:''}${can.mod(p,m)?'<div class="acts"><button type="button" class="tbtn" data-act="edit">수정</button><button type="button" class="tbtn red" data-act="dp">삭제</button></div>':''}</article>
+<article class="dt">${p.hidden?'<p class="note">회원이 아닌 사람이 쓴 글이라 운영자에게만 보여요.</p>':''}<span class="kind${p.board==='notice'?' n':''}">${p.pinned?'고정 공지':B[p.board].t}${act&&slotOf(p.author)?' · '+slotOf(p.author)+'번':''}</span><h1>${esc(p.title)}</h1><p class="meta" style="margin:0">${esc(A.name(p))} · ${when(p.created)}${p.edited?' · 수정됨':''}</p>${p.imgs.length?`<div class="media">${p.imgs.map((r,i)=>`<span class="ph"><img data-ref="${esc(r)}" alt="${esc(p.title)} 그림 ${i+1}"></span>`).join('')}</div>`:''}${p.body?`<div class="tx">${esc(p.body)}</div>`:''}${can.mod(p,m)?'<div class="acts"><button type="button" class="tbtn" data-act="edit">수정</button><button type="button" class="tbtn red" data-act="dp">삭제</button></div>':''}</article>
 <h3 class="ch">${act?'익명 댓글':'댓글'} ${cs?cs.length:(p.ncom|0)}</h3>${act?'<p class="meta">동아리활동 댓글은 모두 ‘익명’으로 보이고, 누가 썼는지 저장하지 않아요.</p>':''}${lst}${form}`;
 }
 function me(m,d){
@@ -525,9 +520,10 @@ function applyBox(m,d){
 }
 function adminBox(m,d){
   const ap=d.applications.filter(a=>a.status!=='rejected').sort(byNew);
-  const ms=d.members.slice().sort((a,b)=>(a.role==='운영자'?0:1)-(b.role==='운영자'?0:1)||num(a.joined)-num(b.joined));
+  const ms=d.members.slice().sort((a,b)=>(a.slot||99)-(b.slot||99)||(a.role==='운영자'?0:1)-(b.role==='운영자'?0:1)||num(a.joined)-num(b.joined));
+  const pick=x=>A.setSlot?`<select class="slotsel" data-slot="${esc(x.id)}" aria-label="${esc(x.nick)} 님 카테고리 번호"><option value="0"${x.slot?'':' selected'}>번호 없음</option>${Array.from({length:SLOTS},(_,i)=>i+1).map(n=>{const h=holder(n);return`<option value="${n}"${x.slot===n?' selected':''}>${n}번${h&&h.id!==x.id?' · '+esc(h.nick):''}</option>`}).join('')}</select>`:'';
   return`<div class="sec"><h2>가입 신청 <span class="meta">${ap.length}건</span></h2>${ap.length?`<div class="gl">${ap.map(a=>`<div class="ri"><div><b>${esc(a.nick)||'(활동명 없음)'}</b> <span class="meta">${[A.account(a.id),when(a.created)].filter(Boolean).map(esc).join(' · ')}</span></div>${a.intro?`<div class="tx" style="font-size:15px;margin-top:4px">${esc(a.intro)}</div>`:''}<div class="rowbtns"><button type="button" class="pbtn" data-act="ok" data-id="${esc(a.id)}">승인</button><button type="button" class="pbtn gray" data-act="no" data-id="${esc(a.id)}">거절</button></div></div>`).join('')}</div>`:'<div class="empty">기다리는 신청이 없어요.</div>'}</div>
-<div class="sec"><h2>회원 명단 <span class="meta">${ms.length}명</span></h2>${ms.length?`<div class="gl">${ms.map(x=>`<div class="ri" style="display:flex;align-items:center;gap:10px"><span style="flex:1"><b>${esc(x.nick)||'(활동명 없음)'}</b> <span class="meta">${x.role==='운영자'?'운영자':'회원'}${x.joined?' · '+when(x.joined):''}</span></span>${x.role==='운영자'||x.id===m.id?'':`<button type="button" class="tbtn red" data-act="rm" data-id="${esc(x.id)}" style="font-size:15px">해제</button>`}</div>`).join('')}</div>`:'<div class="empty">아직 승인한 회원이 없어요.</div>'}${d.hiddenCount?`<p class="note" style="margin-top:12px">회원이 아닌 사람이 쓴 동아리활동 글 ${d.hiddenCount}개가 숨겨져 있어요. 동아리활동 탭에서 지울 수 있어요.</p>`:''}<p class="meta" style="margin:10px 4px 0">${esc(A.adminHelp||'')}</p></div>`;
+<div class="sec"><h2>회원 명단 <span class="meta">${ms.length}명</span></h2>${ms.length?`<div class="gl">${ms.map(x=>`<div class="ri" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><span style="flex:1 1 140px"><b>${x.slot?`<i class="no">${x.slot}</i>`:''}${esc(x.nick)||'(활동명 없음)'}</b> <span class="meta">${x.role==='운영자'?'운영자':'회원'}${x.joined?' · '+when(x.joined):''}</span></span>${pick(x)}${x.role==='운영자'||x.id===m.id?'':`<button type="button" class="tbtn red" data-act="rm" data-id="${esc(x.id)}" style="font-size:15px">해제</button>`}</div>`).join('')}</div>`:'<div class="empty">아직 승인한 회원이 없어요.</div>'}${d.hiddenCount?`<p class="note" style="margin-top:12px">회원이 아닌 사람이 쓴 동아리활동 글 ${d.hiddenCount}개가 숨겨져 있어요. 동아리활동 탭에서 지울 수 있어요.</p>`:''}<p class="meta" style="margin:10px 4px 0">${A.setSlot?`번호(1~${SLOTS})를 정하면 그 회원의 동아리활동 글이 같은 번호 카테고리에 모여요. 이미 쓰는 번호를 고르면 두 사람 번호가 서로 바뀌어요. `:''}${esc(A.adminHelp||'')}</p></div>`;
 }
 
 function go(v,id){S.view=v;S.open=id||null;S.q='';$('#q').value='';if(location.hash!=='#'+v)location.hash=v;render();scrollTo(0,0)}
@@ -537,10 +533,12 @@ document.addEventListener('click',async e=>{
   const st=t.closest('[data-strip]');if(st){const s=$('#strip');if(s)s.scrollBy({left:+st.dataset.strip*s.clientWidth*.8,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});return}
   const sm=t.closest('[data-sim]');if(sm&&A.sandbox){if(sm.dataset.sim==='off')A.sandbox.stop();else A.sandbox.set(sm.dataset.sim);S.open=null;render();return}
   const tb=t.closest('[data-tab]');if(tb){S.tab=tb.dataset.tab;render();return}
+  const ct=t.closest('[data-cat]');if(ct){S.cat=+ct.dataset.cat||0;render();ct.blur();const nb=document.querySelector(`[data-cat="${S.cat}"]`);if(nb)nb.scrollIntoView({block:'nearest',inline:'nearest'});return}
   const nv=t.closest('a[data-v]');if(nv&&nv.dataset.v===S.view&&S.open){S.open=null;render();scrollTo(0,0);return}
   const a=t.closest('[data-act]');if(!a)return;
   const k=a.dataset.act,id=a.dataset.id,p=S.open&&all().find(x=>x.id===S.open);
-  if(k==='back'){S.open=null;render();scrollTo(0,0)}
+  if(k==='upload'){e.preventDefault();const m=A.me();if(can.post('act',m)){const mine=slotOf(m.id);if(mine)S.cat=mine;go('act');compose('act')}else{go('me');toast(!A.me().signedIn?'작업은 회원만 올릴 수 있어요. 먼저 로그인해 주세요.':!m.write?'지금 계정은 읽기만 할 수 있어요.':'운영자가 회원으로 승인하면 작업을 올릴 수 있어요.')}}
+  else if(k==='back'){S.open=null;render();scrollTo(0,0)}
   else if(k==='edit'&&p)compose(p.board,p);
   else if(k==='dp'&&p){if(await ask('이 글을 삭제할까요?','댓글과 그림도 함께 지워지고 되돌릴 수 없어요.')&&await A.deletePost(p)){S.open=null;render();toast('글을 삭제했어요.')}}
   else if(k==='dc'&&p){const c=(A.comments(p.id)||[]).find(x=>x.id===id);if(c&&await ask('댓글을 삭제할까요?','되돌릴 수 없어요.')&&await A.deleteComment(p,c))toast('댓글을 삭제했어요.')}
@@ -579,6 +577,14 @@ document.addEventListener('submit',async e=>{
     if(await busy(()=>A.auth.updatePassword(pw)))toast('비밀번호를 바꿨어요.');
   }
 });
+document.addEventListener('change',async e=>{
+  const sel=e.target.closest('select[data-slot]');if(!sel||!A.setSlot)return;
+  const id=sel.dataset.slot,n=+sel.value||0,x=MB.find(y=>y.id===id);if(!x)return;
+  const h=n&&holder(n);
+  if(h&&h.id!==id&&!await ask(`${n}번은 ${h.nick} 님 번호예요.`,`바꾸면 ${h.nick} 님은 ${x.slot?x.slot+'번':'번호 없음'}이 돼요.`,'바꾸기')){render();return}
+  sel.disabled=true;
+  if(await A.setSlot(id,n))toast(n?`${x.nick} 님을 ${n}번으로 정했어요.`:`${x.nick} 님의 번호를 뺐어요.`);else render();
+});
 document.addEventListener('input',e=>{const t=e.target;if(t.matches('.cmp textarea')){t.style.height='auto';t.style.height=Math.min(t.scrollHeight,180)+'px'}});
 $('#fab').addEventListener('click',()=>compose(S.view));
 $('#q').addEventListener('input',e=>{S.q=e.target.value;render()});
@@ -586,7 +592,7 @@ addEventListener('hashchange',()=>{const h=hv();if(h!==S.view){S.view=h;S.open=n
 
 const dlg=$('#dlg'),ferr=t=>{$('#fmErr').textContent=t};let ed=null,pics=[];
 const bsel=()=>{const x=$('#fmB input:checked');return x?x.value:'free'};
-function sync(){const b=bsel();$('#fmPinL').hidden=b!=='notice';$('#fmImgW').hidden=b!=='act';$('#fmBoL').textContent=b==='act'?'내용 (그림만 올려도 돼요)':'내용'}
+function sync(){const b=bsel(),fc=$('#fmCat');fc.hidden=b!=='act';if(b==='act'){const who=ed?ed.author:A.me().id,n=slotOf(who),h=n&&holder(n);fc.textContent=n?`${n}번${h?' '+h.nick:''} 카테고리에 올라가요.`:ed?'번호가 없는 회원의 글이라 ‘전체’에서만 보여요.':'아직 카테고리 번호가 없어서 ‘전체’에서만 보여요. 운영자가 번호를 정해 주면 내 번호 카테고리에 모여요.'}$('#fmPinL').hidden=b!=='notice';$('#fmImgW').hidden=b!=='act';$('#fmBoL').textContent=b==='act'?'내용 (그림만 올려도 돼요)':'내용'}
 function compose(b,p){
   const m=A.me(),opts=p?[p.board]:['notice','act','free'].filter(k=>can.post(k,m));if(!opts.length)return;
   ed=p||null;const cur=p?p.board:opts.includes(b)?b:opts[opts.length-1];
